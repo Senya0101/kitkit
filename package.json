@@ -11,6 +11,7 @@
     "test": "jest"
   },
   "dependencies": {
+    "lucide-react": "^1.94.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
@@ -34,5 +35,8 @@
     "jest": "^30.5.2",
     "jest-environment-jsdom": "^30.5.2",
     "vite": "^8.4.0"
+  },
+  "allowScripts": {
+    "@parcel/watcher@2.6.0": true
   }
 }

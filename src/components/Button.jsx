@@ -1,21 +1,38 @@
 import React from 'react';
 
-const styles = {
-  base: { padding: '10px 15px', border: 'none', borderRadius: '5px', cursor: 'pointer', transition: '0.2s' },
-  primary: { backgroundColor: '#007bff', color: '#fff' },
-  secondary: { backgroundColor: '#6c757d', color: '#fff' },
-  danger: { backgroundColor: '#dc3545', color: '#fff' },
+const base = {
+  padding: '9px 16px',
+  borderRadius: '8px',
+  cursor: 'pointer',
+  border: '1px solid transparent',
+  fontSize: '14px',
+  display: 'inline-flex',
+  alignItems: 'center',
+  gap: '6px',
+  transition: '0.2s'
 };
 
-export const Button = ({ children, variant = 'primary', onClick, disabled, type = 'button' }) => {
-  const buttonStyle = {
-    ...styles.base,
-    ...styles[variant],
-    opacity: disabled ? 0.5 : 1
-  };
+const variants = {
+  primary: { backgroundColor: '#4f46e5', color: '#fff' },
+  secondary: { backgroundColor: '#6b7280', color: '#fff' },
+  danger: { backgroundColor: '#dc2626', color: '#fff' },
+  outline: { backgroundColor: '#fff', color: '#374151', borderColor: '#d1d5db' }
+};
 
+export const Button = ({ children, variant = 'primary', onClick, disabled, type = 'button', className = '', style = {} }) => {
   return (
-    <button type={type} style={buttonStyle} onClick={onClick} disabled={disabled}>
+    <button
+      type={type}
+      className={className}
+      style={{
+        ...base,
+        ...variants[variant],
+        opacity: disabled ? 0.5 : 1,
+        ...style
+      }}
+      onClick={onClick}
+      disabled={disabled}
+    >
       {children}
     </button>
   );
